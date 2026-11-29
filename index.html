@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>CyberClub — документация пользователя</title>
+  <meta name="description" content="Документация пользователя мобильного приложения компьютерного клуба CyberClub">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="app">Загрузка документации…</div>
+
+  <script>
+    window.$docsify = {
+      name: 'CyberClub',
+      repo: 'Djerbbb/cyberclub-docs',
+      loadSidebar: true,
+      subMaxLevel: 3,
+      maxLevel: 4,
+      auto2top: true,
+      homepage: 'README.md',
+      notFoundPage: true,
+      search: {
+        placeholder: 'Поиск по документации',
+        noData: 'Ничего не найдено'
+      },
+      copyCode: {
+        buttonText: 'Копировать',
+        errorText: 'Ошибка',
+        successText: 'Скопировано'
+      },
+      footer: {
+        copy: '© 2026 CyberClub. Документация пользователя.',
+        pre: '',
+        post: ''
+      },
+      plugins: [
+        function (hook, vm) {
+          hook.doneEach(function () {
+            var h1 = document.querySelector('.markdown-section h1');
+            if (h1) document.title = h1.textContent + ' — CyberClub';
+          });
+        }
+      ]
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2/dist/docsify-copy-code.min.js"></script>
+</body>
+</html>
