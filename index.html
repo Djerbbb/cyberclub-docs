@@ -36,7 +36,33 @@
         post: ''
       },
       plugins: [
-        function (hook, vm) {
+        function (hook) {
+          // Ссылки в документации заданы относительно текущего файла
+          // (например, ../contacts/README.md). Docsify не убирает сегменты
+          // «..», поэтому нормализуем пути после отрисовки страницы.
+          hook.doneEach(function () {
+            document
+              .querySelectorAll('.markdown-section a[href^="#/"]')
+              .forEach(function (link) {
+                var path = link.getAttribute('href').substring(2).split('?')[0];
+                if (path.indexOf('..') === -1) return;
+
+                var parts = [];
+                path.split('/').forEach(function (segment) {
+                  if (!segment || segment === '.') return;
+                  if (segment === '..') {
+                    parts.pop();
+                    return;
+                  }
+                  parts.push(segment);
+                });
+
+                var target = parts.join('/').replace(/README(\.md)?$/i, '');
+                link.setAttribute('href', '#/' + target);
+              });
+          });
+        },
+        function (hook) {
           hook.doneEach(function () {
             var h1 = document.querySelector('.markdown-section h1');
             if (h1) document.title = h1.textContent + ' — CyberClub';
